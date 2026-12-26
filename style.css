@@ -1062,48 +1062,92 @@ section {
 }
 
 
-/* FLOATING WHATSAPP */
-
+/* FLOATING WHATSAPP CHAT BAR */
 .floating-whatsapp {
     position: fixed;
     bottom: 25px;
     right: 25px;
     z-index: 2000;
-    width: 58px;
-    height: 58px;
-    border-radius: 50%;
-    background: #25D366;
-    color: white;
-    display: grid;
-    place-items: center;
-    font-size: 32px;
-    box-shadow: 0 5px 25px rgba(37, 211, 102, 0.4);
-    transition: 0.3s;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    min-height: 64px;
+    padding: 10px 20px;
+
+    border-radius: 50px;
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color: #ffffff;
+    text-decoration: none;
+
+    box-shadow: 0 8px 28px rgba(37, 211, 102, 0.35);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.floating-whatsapp:hover {
-    transform: scale(1.1);
-    box-shadow: 0 5px 30px rgba(37, 211, 102, 0.65);
+.floating-whatsapp svg {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
 }
 
 .whatsapp-tooltip {
-    position: absolute;
-    right: 70px;
-    background: #102039;
-    color: white;
-    padding: 8px 13px;
-    border-radius: 7px;
-    font-size: 11px;
-    white-space: nowrap;
-    opacity: 0;
-    pointer-events: none;
-    transition: 0.3s;
-}
+    position: static;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
 
-.floating-whatsapp:hover .whatsapp-tooltip {
     opacity: 1;
+    pointer-events: none;
+    color: #ffffff;
+    white-space: nowrap;
 }
 
+.whatsapp-tooltip strong {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.whatsapp-tooltip small {
+    font-size: 11px;
+    opacity: 0.9;
+}
+
+.floating-whatsapp:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(37, 211, 102, 0.5);
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 600px) {
+    .floating-whatsapp {
+        right: 15px;
+        bottom: 15px;
+        min-height: 56px;
+        padding: 9px 15px;
+        gap: 9px;
+    }
+
+    .floating-whatsapp svg {
+        width: 27px;
+        height: 27px;
+    }
+
+    .whatsapp-tooltip strong {
+        font-size: 12px;
+    }
+
+    .whatsapp-tooltip small {
+        font-size: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .floating-whatsapp {
+        transition: none;
+    }
+}
 
 /* CONTACT MOBILE RESPONSIVENESS */
 
